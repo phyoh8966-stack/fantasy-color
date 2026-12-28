@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Heart } from "lucide-react";
+import { ChevronDown, Sparkles } from "lucide-react";
 
 interface HeroProps {
   onOpenInvitation?: () => void;
@@ -19,19 +19,30 @@ export default function Hero({
   const [hasStarted, setHasStarted] = useState(false);
   const [showContent, setShowContent] = useState(false);
 
-  const petals = useMemo(
+  // Fairytale golden stardust particles
+  const particles = useMemo(
     () =>
-      Array.from({ length: 14 }, (_, index) => ({
+      Array.from({ length: 16 }, (_, index) => ({
         left: `${(index * 37 + 8) % 100}%`,
-        delay: `${(index % 8) * -1.7}s`,
-        duration: `${13 + (index % 5) * 2}s`,
+        top: `${(index * 23 + 12) % 90}%`,
+        delay: (index % 6) * 0.4,
+        duration: 3 + (index % 4),
       })),
     []
   );
 
   function revealContent() {
+    if (showContent) return;
     setShowContent(true);
     onVideoEnded?.();
+  }
+
+  function handleTimeUpdate() {
+    const video = videoRef.current;
+    // 14 စက္ကန့်ရောက်တာနဲ့ စာသားတွေနဲ့ Scroll ခလုတ် စပေါ်မယ်
+    if (video && video.currentTime >= 14 && !showContent) {
+      revealContent();
+    }
   }
 
   function handlePlayVideo() {
@@ -60,114 +71,142 @@ export default function Hero({
   return (
     <section
       onClick={handlePlayVideo}
-      className="relative flex min-h-[100dvh] w-full cursor-pointer flex-col overflow-hidden bg-[#FBF8FC] text-center text-[#3A2B42]"
+      className="relative flex min-h-[100dvh] w-full cursor-pointer flex-col overflow-hidden bg-[#F7F4EC] text-center text-[#3A2F21]"
     >
       {/* Background Video */}
       <video
         ref={videoRef}
-        src="/envelope.mp4"
+        src="/hero-video.mp4"
         playsInline
         muted
         preload="auto"
+        onTimeUpdate={handleTimeUpdate}
         onEnded={revealContent}
         onError={revealContent}
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
       />
 
-      {/* Video ပြီးသွားမှ ပေါ်မယ့် နောက်ခံအလွှာပါးပါး + Petals */}
+      {/* Video မဖွင့်ရသေးခင် အောက်ခြေခလုတ် (Fairytale Castle Video နဲ့ လိုက်အောင် မှန်ကြည် + ရွှေရောင်) */}
+      {!hasStarted && !showContent && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-16 z-10 flex justify-center px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="relative"
+          >
+            {/* ခလုတ်ဘေးက ရွှေရောင်အလင်းလှိုင်း */}
+            <motion.span
+              aria-hidden="true"
+              animate={{ scale: [1, 1.08, 1], opacity: [0.45, 0.1, 0.45] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -inset-1 rounded-full border border-[#D4AF37]/60 bg-[#FFFDF7]/20 blur-[2px]"
+            />
+
+            <span className="relative inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/80 bg-white/30 px-8 py-3 text-xs font-semibold uppercase tracking-[0.26em] text-[#4A3B28] shadow-[0_10px_30px_rgba(180,145,70,0.28)] backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5 text-[#C59B27]" />
+              <span>TAP TO OPEN</span>
+              <Sparkles className="h-3.5 w-3.5 text-[#C59B27]" />
+            </span>
+          </motion.div>
+        </div>
+      )}
+
+      {/* Stardust Particles + Soft Readability Overlay */}
       {showContent && (
         <>
-          <div className="pointer-events-none absolute inset-0 z-[1] bg-[#FBF8FC]/55 backdrop-blur-[1px] transition-opacity duration-700" />
-          {petals.map((petal, index) => (
-            <span
+          <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#0B0D17]/20 via-[#0B0D17]/35 to-[#0B0D17]/45 transition-opacity duration-1000" />
+          {particles.map((p, index) => (
+            <motion.span
               key={index}
               aria-hidden="true"
-              className="petal pointer-events-none z-[2]"
-              style={{
-                left: petal.left,
-                animationDelay: petal.delay,
-                animationDuration: petal.duration,
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{
+                opacity: [0, 0.9, 0],
+                scale: [0.5, 1.2, 0.5],
+                y: [0, -18, -32],
               }}
+              transition={{
+                duration: p.duration,
+                delay: p.delay,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="pointer-events-none absolute z-[2] h-1 w-1 rounded-full bg-[#F5DE9B] shadow-[0_0_8px_#E2C275]"
+              style={{ left: p.left, top: p.top }}
             />
           ))}
         </>
       )}
 
-      {/* Video မဖွင့်ရသေးခင် အောက်ခြေခလုတ် (Orchid Theme) */}
-      {!hasStarted && !showContent && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-16 z-10 flex justify-center">
-          <span className="rounded-full border border-[#9B72AA]/70 bg-[#6A4C7C]/90 px-8 py-3 text-xs font-semibold uppercase tracking-[0.26em] text-[#FBF8FC] shadow-[0_12px_30px_rgba(106,76,124,0.28)] backdrop-blur-md transition duration-300">
-            TAP TO OPEN
-          </span>
-        </div>
-      )}
-
-      {/* English Only Hero Content (Countdown Timer ဖြုတ်ထားသည်) */}
+      {/* Center Script Title Reveal */}
       <AnimatePresence>
         {showContent && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
             onClick={(e) => e.stopPropagation()}
             className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-10 pt-16"
           >
             {/* 1. "The Wedding of" */}
             <motion.p
-              initial={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif text-sm italic tracking-[0.22em] text-[#6A4C7C] sm:text-base"
+              transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="font-serif text-sm tracking-[0.22em] text-[#FFFDF7]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-base"
             >
               The Wedding of
             </motion.p>
 
-            {/* 2. Monogram Initials "S & A" */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.1, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="my-5 flex items-center justify-center gap-2 sm:my-7"
-            >
-              <span className="font-display text-7xl font-light italic leading-none text-[#6A4C7C] drop-shadow-[0_6px_18px_rgba(155,114,170,0.28)] sm:text-8xl md:text-9xl">
-                S
-              </span>
-              <span className="font-display -mx-1 text-3xl italic text-[#9B72AA] sm:text-4xl">
+            {/* 2. Couple Names in Script / Italic Stacked Style */}
+            <div className="my-4 flex flex-col items-center sm:my-6">
+              <motion.h1
+                initial={{ opacity: 0, scale: 0.92, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 1.0, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="font-display text-5xl font-light italic leading-tight tracking-wide text-[#F5DE9B] drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)] sm:text-6xl md:text-7xl"
+              >
+                Shin Thant
+              </motion.h1>
+
+              <motion.span
+                initial={{ opacity: 0, scale: 0.7 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.7, delay: 0.8, ease: "easeOut" }}
+                className="font-serif my-1 text-2xl italic text-[#FFFDF7]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-3xl"
+              >
                 &amp;
-              </span>
-              <span className="font-display text-7xl font-light italic leading-none text-[#6A4C7C] drop-shadow-[0_6px_18px_rgba(155,114,170,0.28)] sm:text-8xl md:text-9xl">
-                A
-              </span>
-            </motion.div>
+              </motion.span>
 
-            {/* 3. Couple Names */}
-            <motion.h1
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 1.3, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif text-base font-medium uppercase tracking-[0.28em] text-[#3A2B42] sm:text-xl sm:tracking-[0.34em]"
-            >
-              Shin Thant &amp; Aye Myat
-            </motion.h1>
+              <motion.h1
+                initial={{ opacity: 0, scale: 0.92, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 1.0, delay: 1.05, ease: [0.16, 1, 0.3, 1] }}
+                className="font-display text-5xl font-light italic leading-tight tracking-wide text-[#F5DE9B] drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)] sm:text-6xl md:text-7xl"
+              >
+                Aye Myat
+              </motion.h1>
+            </div>
 
-            {/* 4. Divider + Date */}
+            {/* 3. Divider + New Date */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.8, ease: "easeOut" }}
-              className="mt-6 flex flex-col items-center sm:mt-7"
+              transition={{ duration: 0.8, delay: 1.5, ease: "easeOut" }}
+              className="mt-4 flex flex-col items-center sm:mt-6"
             >
               <div className="mb-3 flex items-center justify-center gap-3">
-                <span className="h-[1px] w-10 bg-[#9B72AA]/55" />
-                <Heart className="h-3.5 w-3.5 fill-[#9B72AA] text-[#9B72AA]" />
-                <span className="h-[1px] w-10 bg-[#9B72AA]/55" />
+                <span className="h-[1px] w-10 bg-[#F5DE9B]/70" />
+                <Sparkles className="h-3.5 w-3.5 text-[#F5DE9B]" />
+                <span className="h-[1px] w-10 bg-[#F5DE9B]/70" />
               </div>
 
-              <p className="font-serif text-sm font-medium tracking-[0.32em] text-[#6A4C7C] sm:text-base">
-                07 . 12 . 2026
+              <p className="font-serif text-sm font-medium tracking-[0.34em] text-[#FFFDF7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-base">
+                14 . 02 . 2027
               </p>
 
-              <p className="mt-4 max-w-xs text-[11px] leading-6 tracking-[0.1em] text-[#6E5A7A] sm:max-w-sm sm:text-xs">
+              <p className="mt-3 max-w-xs text-[11px] leading-6 tracking-[0.12em] text-[#FFFDF7]/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] sm:max-w-sm sm:text-xs">
                 Request the pleasure of your company as we begin our forever
               </p>
             </motion.div>
@@ -175,37 +214,33 @@ export default function Hero({
         )}
       </AnimatePresence>
 
-      {/* Scroll Indicator */}
+      {/* Scroll Indicator (Frosted Glass + Champagne Gold) */}
       {showContent && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 2.3 }}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 1.8 }}
           onClick={(e) => {
             e.stopPropagation();
             document.getElementById("main-content")?.scrollIntoView({
               behavior: "smooth",
             });
           }}
-          className="relative z-10 flex cursor-pointer flex-col items-center gap-1.5 pb-6"
+          className="relative z-10 flex cursor-pointer flex-col items-center pb-7"
         >
-          <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[#6A4C7C]">
-            Scroll
-          </span>
-
-          <div className="flex h-7 w-4 items-start justify-center rounded-full border border-[#9B72AA]/80 bg-[#FBF8FC]/50 p-1">
-            <motion.span
-              animate={{ y: [0, 8, 0], opacity: [1, 0.3, 1] }}
-              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-              className="h-1.5 w-1 rounded-full bg-[#6A4C7C]"
-            />
-          </div>
-
           <motion.div
-            animate={{ y: [0, 4, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="flex flex-col items-center gap-1.5 rounded-full border border-[#F5DE9B]/60 bg-white/20 px-5 py-2 shadow-[0_0_20px_rgba(226,194,117,0.28)] backdrop-blur-md transition hover:border-[#F5DE9B] hover:bg-white/30"
           >
-            <ChevronDown className="h-4 w-4 text-[#9B72AA]" />
+            <div className="flex items-center gap-1.5">
+              <Sparkles className="h-3 w-3 text-[#F5DE9B]" />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#FFFDF7] drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
+                Scroll Down
+              </span>
+              <Sparkles className="h-3 w-3 text-[#F5DE9B]" />
+            </div>
+            <ChevronDown className="h-4 w-4 text-[#F5DE9B]" />
           </motion.div>
         </motion.div>
       )}
