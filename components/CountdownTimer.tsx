@@ -33,32 +33,33 @@ export default function CountdownTimer({ date }: { date?: string }) {
     return () => window.clearInterval(interval);
   }, [date]);
 
-  const units = [
+    const units = [
     {
       key: "days",
       value: timeLeft?.days ?? 10,
-      desktopPos: "left-[41.3%] top-[61.6%]",
-      mobilePos: "left-[31.1%] top-[61.6%]",
+      desktopPos: "left-[41.3%] top-[60.8%]",
+      mobilePos: "left-[31.5%] top-[60.8%]",
     },
     {
       key: "hours",
       value: timeLeft?.hours ?? 0,
-      desktopPos: "left-[46.9%] top-[61.6%]",
-      mobilePos: "left-[43.8%] top-[61.6%]",
+      desktopPos: "left-[46.9%] top-[60.8%]",
+      mobilePos: "left-[44.0%] top-[60.8%]",
     },
     {
       key: "minutes",
       value: timeLeft?.minutes ?? 0,
-      desktopPos: "left-[52.7%] top-[61.6%]",
-      mobilePos: "left-[56.5%] top-[61.6%]",
+      desktopPos: "left-[52.7%] top-[60.8%]",
+      mobilePos: "left-[56.2%] top-[60.8%]",
     },
     {
       key: "seconds",
       value: timeLeft?.seconds ?? 0,
-      desktopPos: "left-[58.5%] top-[61.6%]",
-      mobilePos: "left-[69.2%] top-[61.6%]",
+      desktopPos: "left-[58.5%] top-[60.8%]",
+      mobilePos: "left-[68.7%] top-[60.8%]",
     },
   ];
+
 
   return (
     <div
