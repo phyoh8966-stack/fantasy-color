@@ -33,33 +33,53 @@ export default function CountdownTimer({ date }: { date?: string }) {
     return () => window.clearInterval(interval);
   }, [date]);
 
-    const units = [
+  // ဖုန်းအတွက်သပ်သပ် နေရာချိန်ရန်
+  const mobileUnits = [
     {
       key: "days",
       value: timeLeft?.days ?? 10,
-      desktopPos: "left-[41.3%] top-[60.8%]",
-      mobilePos: "left-[31.5%] top-[60.8%]",
+      pos: "left-[29.5%] top-[61.8%]",
     },
     {
       key: "hours",
       value: timeLeft?.hours ?? 0,
-      desktopPos: "left-[46.9%] top-[60.8%]",
-      mobilePos: "left-[44.0%] top-[60.8%]",
+      pos: "left-[42.5%] top-[61.8%]",
     },
     {
       key: "minutes",
       value: timeLeft?.minutes ?? 0,
-      desktopPos: "left-[52.7%] top-[60.8%]",
-      mobilePos: "left-[56.2%] top-[60.8%]",
+      pos: "left-[55.5%] top-[61.8%]",
     },
     {
       key: "seconds",
       value: timeLeft?.seconds ?? 0,
-      desktopPos: "left-[58.5%] top-[60.8%]",
-      mobilePos: "left-[68.7%] top-[60.8%]",
+      pos: "left-[68.5%] top-[61.8%]",
     },
   ];
 
+  // လက်တော့ / Desktop အတွက်သပ်သပ် နေရာချိန်ရန်
+  const desktopUnits = [
+    {
+      key: "days",
+      value: timeLeft?.days ?? 10,
+      pos: "left-[41.3%] top-[61.6%]",
+    },
+    {
+      key: "hours",
+      value: timeLeft?.hours ?? 0,
+      pos: "left-[46.9%] top-[61.6%]",
+    },
+    {
+      key: "minutes",
+      value: timeLeft?.minutes ?? 0,
+      pos: "left-[52.7%] top-[61.6%]",
+    },
+    {
+      key: "seconds",
+      value: timeLeft?.seconds ?? 0,
+      pos: "left-[58.5%] top-[61.6%]",
+    },
+  ];
 
   return (
     <div
@@ -74,10 +94,10 @@ export default function CountdownTimer({ date }: { date?: string }) {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         />
 
-        {units.map(({ key, value, mobilePos }) => (
+        {mobileUnits.map(({ key, value, pos }) => (
           <div
             key={key}
-            className={`absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center ${mobilePos}`}
+            className={`absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center ${pos}`}
           >
             <motion.div
               key={value}
@@ -100,10 +120,10 @@ export default function CountdownTimer({ date }: { date?: string }) {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         />
 
-        {units.map(({ key, value, desktopPos }) => (
+        {desktopUnits.map(({ key, value, pos }) => (
           <div
             key={key}
-            className={`absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center ${desktopPos}`}
+            className={`absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center ${pos}`}
           >
             <motion.div
               key={value}
