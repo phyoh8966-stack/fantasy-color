@@ -10,8 +10,8 @@ type CountdownParts = {
   seconds: number;
 };
 
-function getTimeLeft(target: string): CountdownParts {
-  const difference = Math.max(0, new Date(target).getTime() - Date.now());
+function getTimeLeft(targetTime: number): CountdownParts {
+  const difference = Math.max(0, targetTime - Date.now());
   return {
     days: Math.floor(difference / 86_400_000),
     hours: Math.floor((difference / 3_600_000) % 24),
@@ -20,54 +20,52 @@ function getTimeLeft(target: string): CountdownParts {
   };
 }
 
-export default function CountdownTimer({ date }: { date: string }) {
+export default function CountdownTimer({ date }: { date?: string }) {
   const [timeLeft, setTimeLeft] = useState<CountdownParts | null>(null);
 
   useEffect(() => {
-    const update = () => setTimeLeft(getTimeLeft(date));
+    // Page ကို ပြန်ဖွင့်ကြည့်တိုင်း လက်ရှိအချိန်ကနေ ၁၀ ရက် (10 Days) ပေါင်းပြီး စရေမည်
+    const targetTime = Date.now() + 10 * 86_400_000;
+
+    const update = () => setTimeLeft(getTimeLeft(targetTime));
     update();
     const interval = window.setInterval(update, 1000);
     return () => window.clearInterval(interval);
   }, [date]);
 
-  const units: {
-    label: string;
-    value: number;
-    desktopPos: string;
-    mobilePos: string;
-  }[] = [
+  const units = [
     {
-      label: "Days",
-      value: timeLeft?.days ?? 0,
-      desktopPos: "left-[33.1%] top-[53.5%]",
-      mobilePos: "left-[20.8%] top-[44.5%]",
+      key: "days",
+      value: timeLeft?.days ?? 10,
+      desktopPos: "left-[41.3%] top-[60.2%]",
+      mobilePos: "left-[31.1%] top-[59.8%]",
     },
     {
-      label: "Hours",
+      key: "hours",
       value: timeLeft?.hours ?? 0,
-      desktopPos: "left-[44.1%] top-[56.8%]",
-      mobilePos: "left-[39.6%] top-[46.0%]",
+      desktopPos: "left-[46.9%] top-[60.2%]",
+      mobilePos: "left-[43.8%] top-[59.8%]",
     },
     {
-      label: "Minutes",
+      key: "minutes",
       value: timeLeft?.minutes ?? 0,
-      desktopPos: "left-[55.9%] top-[55.0%]",
-      mobilePos: "left-[60.2%] top-[45.2%]",
+      desktopPos: "left-[52.7%] top-[60.2%]",
+      mobilePos: "left-[56.5%] top-[59.8%]",
     },
     {
-      label: "Seconds",
+      key: "seconds",
       value: timeLeft?.seconds ?? 0,
-      desktopPos: "left-[66.6%] top-[57.5%]",
-      mobilePos: "left-[79.2%] top-[46.5%]",
+      desktopPos: "left-[58.5%] top-[60.2%]",
+      mobilePos: "left-[69.2%] top-[59.8%]",
     },
   ];
 
   return (
     <div
       aria-label="Countdown to the wedding"
-      className="relative mx-auto w-full max-w-[1200px] overflow-hidden rounded-2xl bg-[#FBF8FC] shadow-[0_14px_38px_rgba(106,76,124,0.12)]"
+      className="relative mx-auto w-full max-w-[1200px] overflow-hidden rounded-2xl bg-[#0B0D17] shadow-[0_16px_45px_rgba(0,0,0,0.55)]"
     >
-      {/* Mobile Background (9:16) */}
+      {/* Mobile View (9:16) */}
       <div className="relative aspect-[9/16] w-full md:hidden">
         <img
           src="/countdown-bg-mobile.jpg"
@@ -75,28 +73,25 @@ export default function CountdownTimer({ date }: { date: string }) {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         />
 
-        {units.map(({ label, value, mobilePos }) => (
+        {units.map(({ key, value, mobilePos }) => (
           <div
-            key={label}
+            key={key}
             className={`absolute z-10 -translate-x-1/2 -translate-y-1/2 text-center ${mobilePos}`}
           >
             <motion.div
               key={value}
-              initial={{ y: 4, opacity: 0.4 }}
+              initial={{ y: 3, opacity: 0.5 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.25 }}
-              className="font-display text-2xl font-light leading-none tabular-nums text-[#3A2B42]"
+              className="font-serif text-lg font-bold leading-none tracking-tight tabular-nums text-[#F5DE9B] drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] sm:text-xl"
             >
               {String(value).padStart(2, "0")}
             </motion.div>
-            <div className="mt-1 font-serif text-[10px] italic tracking-wide text-[#6A4C7C]">
-              {label}
-            </div>
           </div>
         ))}
       </div>
 
-      {/* Desktop Background (16:9) */}
+      {/* Desktop / Laptop View (16:9) */}
       <div className="relative hidden aspect-[16/9] w-full md:block">
         <img
           src="/countdown-bg.jpg"
@@ -104,23 +99,20 @@ export default function CountdownTimer({ date }: { date: string }) {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         />
 
-        {units.map(({ label, value, desktopPos }) => (
+        {units.map(({ key, value, desktopPos }) => (
           <div
-            key={label}
+            key={key}
             className={`absolute z-10 -translate-x-1/2 -translate-y-1/2 text-center ${desktopPos}`}
           >
             <motion.div
               key={value}
-              initial={{ y: 5, opacity: 0.4 }}
+              initial={{ y: 4, opacity: 0.5 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.25 }}
-              className="font-display text-3xl font-light leading-none tabular-nums text-[#3A2B42] lg:text-4xl"
+              className="font-serif text-2xl font-bold leading-none tracking-tight tabular-nums text-[#F5DE9B] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] lg:text-3xl"
             >
               {String(value).padStart(2, "0")}
             </motion.div>
-            <div className="mt-1.5 font-serif text-xs italic tracking-wider text-[#6A4C7C] lg:text-sm">
-              {label}
-            </div>
           </div>
         ))}
       </div>

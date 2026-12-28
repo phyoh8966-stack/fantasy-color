@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const SITE_URL = "https://orchid-color.vercel.app"; // Deployment URL အမှန် ပြောင်းထည့်ပါ
+const SITE_URL = "https://fantasy-color.vercel.app"; // Vercel Deployment URL အမှန် ပြောင်းထည့်ပါ
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -10,11 +10,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Surprise Handmade — Digital Wedding Invitation (Orchid Theme)",
+  title: "Surprise Handmade — Digital Wedding Invitation (Fantasy Theme)",
   description:
     "Explore a live demo of an interactive digital wedding invitation by Surprise Handmade.",
   openGraph: {
-    title: "Surprise Handmade — Digital Wedding Invitation (Orchid Theme)",
+    title: "Surprise Handmade — Digital Wedding Invitation (Fantasy Theme)",
     description:
       "Explore a live demo of an interactive digital wedding invitation by Surprise Handmade.",
     url: SITE_URL,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Surprise Handmade — Digital Wedding Invitation (Orchid Theme)",
+    title: "Surprise Handmade — Digital Wedding Invitation (Fantasy Theme)",
     description:
       "Explore a live demo of an interactive digital wedding invitation by Surprise Handmade.",
     images: ["/opengraph-image.jpg"],
@@ -46,7 +46,19 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="antialiased selection:bg-[#9B72AA]/30 selection:text-[#3A2B42]">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="antialiased selection:bg-[#E2C275]/30 selection:text-[#0B0D17]">
         {children}
       </body>
     </html>

@@ -3,7 +3,28 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
+  --theme-page: #0b0d17;
+  --theme-surface: #14192c;
+  --theme-soft: #1b223a;
+  --theme-ink: #f4efe6;
+  --theme-muted: #c8c0b4;
+  --theme-accent: #e2c275;
+  --theme-accent-strong: #c9a453;
+  --theme-violet: #7c5cbf;
+  --theme-border: rgba(226, 194, 117, 0.35);
+}
+
+[data-theme="fantasy"] {
+  --theme-page: #0b0d17;
+  --theme-surface: #14192c;
+  --theme-soft: #1b223a;
+  --theme-ink: #f4efe6;
+  --theme-muted: #c8c0b4;
+  --theme-accent: #e2c275;
+  --theme-accent-strong: #c9a453;
+  --theme-violet: #7c5cbf;
+  --theme-border: rgba(226, 194, 117, 0.35);
 }
 
 [data-theme="royal-gold"] {
@@ -50,15 +71,23 @@ html {
 
 body {
   margin: 0;
-  background: #faf7f2;
-  color: #292524;
+  background: var(--theme-page, #0b0d17);
+  color: var(--theme-ink, #f4efe6);
   font-family: Arial, "Noto Sans Myanmar", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #e8d9b8;
-  color: var(--theme-ink, #292524);
+  background: rgba(226, 194, 117, 0.3);
+  color: #f4efe6;
+}
+
+.font-script {
+  font-family: "Pinyon Script", cursive;
+}
+
+.font-serif {
+  font-family: "Cormorant Garamond", "Noto Serif Myanmar", Georgia, serif;
 }
 
 .font-display {
@@ -66,7 +95,7 @@ body {
 }
 
 .section-kicker {
-  color: var(--theme-accent, #c5a059);
+  color: var(--theme-accent, #e2c275);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.28em;
@@ -76,22 +105,33 @@ body {
 .petal {
   position: absolute;
   top: -2rem;
-  width: 0.65rem;
-  height: 0.9rem;
+  width: 0.55rem;
+  height: 0.75rem;
   border-radius: 100% 0 100% 0;
-  background: rgba(245, 220, 214, 0.7);
+  background: rgba(226, 194, 117, 0.45);
+  box-shadow: 0 0 8px rgba(226, 194, 117, 0.35);
   animation: fall linear infinite;
 }
 
 @keyframes fall {
-  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
-  10% { opacity: 0.8; }
-  90% { opacity: 0.65; }
-  100% { transform: translate3d(4rem, 110vh, 0) rotate(260deg); opacity: 0; }
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(4rem, 110vh, 0) rotate(260deg);
+    opacity: 0;
+  }
 }
 
 .music-disc {
-  background: repeating-radial-gradient(circle, #4a4039 0 1px, #62574f 2px 3px);
+  background: repeating-radial-gradient(circle, #14192c 0 1px, #232a45 2px 3px);
 }
 
 .music-playing {
@@ -99,11 +139,15 @@ body {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

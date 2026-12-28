@@ -86,7 +86,7 @@ export default function Hero({
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
       />
 
-      {/* Video မဖွင့်ရသေးခင် အောက်ခြေခလုတ် (Fairytale Castle Video နဲ့ လိုက်အောင် မှန်ကြည် + ရွှေရောင်) */}
+      {/* Video မဖွင့်ရသေးခင် အောက်ခြေခလုတ် (Frosted Glass + Champagne Gold) */}
       {!hasStarted && !showContent && (
         <div className="pointer-events-none absolute inset-x-0 bottom-16 z-10 flex justify-center px-4">
           <motion.div
@@ -103,9 +103,9 @@ export default function Hero({
               className="absolute -inset-1 rounded-full border border-[#D4AF37]/60 bg-[#FFFDF7]/20 blur-[2px]"
             />
 
-            <span className="relative inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/80 bg-white/30 px-8 py-3 text-xs font-semibold uppercase tracking-[0.26em] text-[#4A3B28] shadow-[0_10px_30px_rgba(180,145,70,0.28)] backdrop-blur-md">
+            <span className="font-serif relative inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/80 bg-white/30 px-8 py-3 text-sm font-medium uppercase tracking-[0.26em] text-[#4A3B28] shadow-[0_10px_30px_rgba(180,145,70,0.28)] backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5 text-[#C59B27]" />
-              <span>TAP TO OPEN</span>
+              <span>Tap To Open</span>
               <Sparkles className="h-3.5 w-3.5 text-[#C59B27]" />
             </span>
           </motion.div>
@@ -154,18 +154,18 @@ export default function Hero({
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif text-sm tracking-[0.22em] text-[#FFFDF7]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-base"
+              className="font-serif text-base italic tracking-[0.26em] text-[#FFFDF7]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-lg"
             >
               The Wedding of
             </motion.p>
 
-            {/* 2. Couple Names in Script / Italic Stacked Style */}
+            {/* 2. Couple Names in Pinyon Script Font */}
             <div className="my-4 flex flex-col items-center sm:my-6">
               <motion.h1
                 initial={{ opacity: 0, scale: 0.92, y: 8 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 1.0, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display text-5xl font-light italic leading-tight tracking-wide text-[#F5DE9B] drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)] sm:text-6xl md:text-7xl"
+                className="font-script text-7xl font-normal leading-[1.05] tracking-wide text-[#F5DE9B] drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)] sm:text-8xl md:text-9xl"
               >
                 Shin Thant
               </motion.h1>
@@ -174,7 +174,7 @@ export default function Hero({
                 initial={{ opacity: 0, scale: 0.7 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.7, delay: 0.8, ease: "easeOut" }}
-                className="font-serif my-1 text-2xl italic text-[#FFFDF7]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-3xl"
+                className="font-script my-1 text-5xl text-[#FFFDF7]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-6xl"
               >
                 &amp;
               </motion.span>
@@ -183,13 +183,13 @@ export default function Hero({
                 initial={{ opacity: 0, scale: 0.92, y: 8 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 1.0, delay: 1.05, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display text-5xl font-light italic leading-tight tracking-wide text-[#F5DE9B] drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)] sm:text-6xl md:text-7xl"
+                className="font-script text-7xl font-normal leading-[1.05] tracking-wide text-[#F5DE9B] drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)] sm:text-8xl md:text-9xl"
               >
                 Aye Myat
               </motion.h1>
             </div>
 
-            {/* 3. Divider + New Date */}
+            {/* 3. Divider + New Date + Royal Invitation Text */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -202,11 +202,11 @@ export default function Hero({
                 <span className="h-[1px] w-10 bg-[#F5DE9B]/70" />
               </div>
 
-              <p className="font-serif text-sm font-medium tracking-[0.34em] text-[#FFFDF7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-base">
+              <p className="font-serif border-y border-[#F5DE9B]/35 px-5 py-1 text-base font-medium tracking-[0.36em] text-[#F5DE9B] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-lg">
                 14 . 02 . 2027
               </p>
 
-              <p className="mt-3 max-w-xs text-[11px] leading-6 tracking-[0.12em] text-[#FFFDF7]/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] sm:max-w-sm sm:text-xs">
+              <p className="font-serif mt-4 max-w-xs text-sm italic leading-6 tracking-[0.08em] text-[#FFFDF7]/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] sm:max-w-sm sm:text-base">
                 Request the pleasure of your company as we begin our forever
               </p>
             </motion.div>
@@ -231,11 +231,11 @@ export default function Hero({
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="flex flex-col items-center gap-1.5 rounded-full border border-[#F5DE9B]/60 bg-white/20 px-5 py-2 shadow-[0_0_20px_rgba(226,194,117,0.28)] backdrop-blur-md transition hover:border-[#F5DE9B] hover:bg-white/30"
+            className="flex flex-col items-center gap-1 rounded-full border border-[#F5DE9B]/60 bg-white/20 px-6 py-2 shadow-[0_0_20px_rgba(226,194,117,0.28)] backdrop-blur-md transition hover:border-[#F5DE9B] hover:bg-white/30"
           >
             <div className="flex items-center gap-1.5">
               <Sparkles className="h-3 w-3 text-[#F5DE9B]" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#FFFDF7] drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
+              <span className="font-serif text-xs font-medium uppercase tracking-[0.28em] text-[#FFFDF7] drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
                 Scroll Down
               </span>
               <Sparkles className="h-3 w-3 text-[#F5DE9B]" />
