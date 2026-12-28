@@ -34,6 +34,7 @@ export default function CountdownTimer({ date }: { date?: string }) {
   }, [date]);
 
   // ဖုန်းအတွက်သပ်သပ် နေရာချိန်ရန်
+   // ဖုန်းအတွက်သပ်သပ် နေရာချိန်ရန်
   const mobileUnits = [
     {
       key: "days",
@@ -48,14 +49,15 @@ export default function CountdownTimer({ date }: { date?: string }) {
     {
       key: "minutes",
       value: timeLeft?.minutes ?? 0,
-      pos: "left-[55.5%] top-[61.8%]",
+      pos: "left-[56.8%] top-[61.8%]",
     },
     {
       key: "seconds",
       value: timeLeft?.seconds ?? 0,
-      pos: "left-[68.5%] top-[61.8%]",
+      pos: "left-[70.2%] top-[61.8%]",
     },
   ];
+
 
   // လက်တော့ / Desktop အတွက်သပ်သပ် နေရာချိန်ရန်
   const desktopUnits = [
