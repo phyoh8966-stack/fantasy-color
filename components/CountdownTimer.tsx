@@ -37,33 +37,33 @@ export default function CountdownTimer({ date }: { date?: string }) {
     {
       key: "days",
       value: timeLeft?.days ?? 10,
-      desktopPos: "left-[41.3%] top-[60.2%]",
-      mobilePos: "left-[31.1%] top-[59.8%]",
+      desktopPos: "left-[41.3%] top-[63.5%]",
+      mobilePos: "left-[31.1%] top-[63.5%]",
     },
     {
       key: "hours",
       value: timeLeft?.hours ?? 0,
-      desktopPos: "left-[46.9%] top-[60.2%]",
-      mobilePos: "left-[43.8%] top-[59.8%]",
+      desktopPos: "left-[46.9%] top-[63.5%]",
+      mobilePos: "left-[43.8%] top-[63.5%]",
     },
     {
       key: "minutes",
       value: timeLeft?.minutes ?? 0,
-      desktopPos: "left-[52.7%] top-[60.2%]",
-      mobilePos: "left-[56.5%] top-[59.8%]",
+      desktopPos: "left-[52.7%] top-[63.5%]",
+      mobilePos: "left-[56.5%] top-[63.5%]",
     },
     {
       key: "seconds",
       value: timeLeft?.seconds ?? 0,
-      desktopPos: "left-[58.5%] top-[60.2%]",
-      mobilePos: "left-[69.2%] top-[59.8%]",
+      desktopPos: "left-[58.5%] top-[63.5%]",
+      mobilePos: "left-[69.2%] top-[63.5%]",
     },
   ];
 
   return (
     <div
       aria-label="Countdown to the wedding"
-      className="relative mx-auto w-full max-w-[1200px] overflow-hidden rounded-2xl bg-[#0B0D17] shadow-[0_16px_45px_rgba(0,0,0,0.55)]"
+      className="relative mx-auto w-full max-w-[1440px] overflow-hidden bg-[#0B0D17]"
     >
       {/* Mobile View (9:16) */}
       <div className="relative aspect-[9/16] w-full md:hidden">
@@ -76,14 +76,14 @@ export default function CountdownTimer({ date }: { date?: string }) {
         {units.map(({ key, value, mobilePos }) => (
           <div
             key={key}
-            className={`absolute z-10 -translate-x-1/2 -translate-y-1/2 text-center ${mobilePos}`}
+            className={`absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center ${mobilePos}`}
           >
             <motion.div
               key={value}
               initial={{ y: 3, opacity: 0.5 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.25 }}
-              className="font-serif text-lg font-bold leading-none tracking-tight tabular-nums text-[#F5DE9B] drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] sm:text-xl"
+              className="font-serif text-xl font-bold leading-none tracking-tight tabular-nums text-[#3A281A] drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)] sm:text-2xl"
             >
               {String(value).padStart(2, "0")}
             </motion.div>
@@ -102,14 +102,14 @@ export default function CountdownTimer({ date }: { date?: string }) {
         {units.map(({ key, value, desktopPos }) => (
           <div
             key={key}
-            className={`absolute z-10 -translate-x-1/2 -translate-y-1/2 text-center ${desktopPos}`}
+            className={`absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center ${desktopPos}`}
           >
             <motion.div
               key={value}
               initial={{ y: 4, opacity: 0.5 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.25 }}
-              className="font-serif text-2xl font-bold leading-none tracking-tight tabular-nums text-[#F5DE9B] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] lg:text-3xl"
+              className="font-serif text-2xl font-bold leading-none tracking-tight tabular-nums text-[#3A281A] drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] lg:text-3xl"
             >
               {String(value).padStart(2, "0")}
             </motion.div>

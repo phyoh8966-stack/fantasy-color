@@ -26,8 +26,7 @@ function WeddingContent() {
   const [isOpen, setIsOpen] = useState(false);
   const [showControls, setShowControls] = useState(false);
 
-  // /rsvp စာမျက်နှာမှ "ဖိတ်စာသို့ ပြန်သွားရန်" နှိပ်၍ /#venue ဖြင့် ပြန်ဝင်လာလျှင်
-  // ဖိတ်စာကို အလိုအလျောက် ဖွင့်ပေးပြီး Venue နေရာသို့ တန်းရောက်သွားစေမည်
+  // /#venue ဖြင့် ပြန်ဝင်လာလျှင် ဖိတ်စာကို အလိုအလျောက် ဖွင့်ပေးပြီး Venue နေရာသို့ တန်းရောက်သွားစေမည်
   useEffect(() => {
     if (window.location.hash === "#venue") {
       setIsOpen(true);
@@ -66,7 +65,7 @@ function WeddingContent() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FBF8FC] text-[#3A2B42] transition-colors duration-500 selection:bg-[#9B72AA]/30 selection:text-[#3A2B42]">
+    <main className="min-h-screen bg-[#0B0D17] text-[#FFFDF7] transition-colors duration-500 selection:bg-[#E2C275]/30 selection:text-[#F5DE9B]">
       {/* Video ပြီးလို့ စာပေါ်လာမှ ဘေးကဟာတွေ ပေါ်မယ် */}
       {showControls && (
         <>
@@ -99,12 +98,8 @@ function WeddingContent() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            {/* Hero နဲ့ InvitationCard ကြား Countdown Timer Section (Orchid Theme) */}
-            <section className="relative flex flex-col items-center justify-center border-y border-[#9B72AA]/20 bg-[#F5EEF8]/70 px-5 py-12 text-center sm:py-16">
-              <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.3em] text-[#6A4C7C] sm:text-xs">
-                Counting Down to Our Forever
-              </p>
-              <div className="mx-auto mb-6 mt-2.5 h-[1px] w-14 bg-[#9B72AA]/45" />
+            {/* Countdown Section (အဖြူဘောင်မပါဘဲ Full-bleed Dark Background) */}
+            <section className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[#0B0D17]">
               <CountdownTimer date={WEDDING_DATE} />
             </section>
 
@@ -117,23 +112,23 @@ function WeddingContent() {
             <ContactUs />
             <LoveNote />
 
-            <footer className="border-t border-[#9B72AA]/25 bg-[#F5EEF8] py-12 text-center">
-              <p className="font-serif text-sm italic tracking-widest text-[#6A4C7C]">
+            <footer className="border-t border-[#E2C275]/25 bg-[#0B0D17] py-12 text-center">
+              <p className="font-serif text-sm italic tracking-widest text-[#E2C275]">
                 Design By{" "}
-                <span className="font-semibold not-italic text-[#3A2B42]">
+                <span className="font-semibold not-italic text-[#F5DE9B]">
                   Surprise Handmade
                 </span>
               </p>
               <div className="mt-2.5">
                 <a
                   href="tel:09970360380"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6A4C7C] transition-colors duration-200 hover:text-[#3A2B42]"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#E2C275]/85 transition-colors duration-200 hover:text-[#F5DE9B]"
                 >
-                  <Phone className="h-3.5 w-3.5 text-[#9B72AA]" />
+                  <Phone className="h-3.5 w-3.5 text-[#E2C275]" />
                   <span>09-970360380</span>
                 </a>
               </div>
-              <div className="mx-auto mt-4 h-0.5 w-8 rounded-full bg-[#9B72AA]/50" />
+              <div className="mx-auto mt-4 h-0.5 w-10 rounded-full bg-[#E2C275]/45" />
             </footer>
           </motion.div>
         )}
