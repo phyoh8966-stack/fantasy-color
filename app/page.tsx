@@ -1,18 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Hero from "@/components/Hero";
 import CountdownTimer from "@/components/CountdownTimer";
 import InvitationCard from "@/components/InvitationCard";
 import LoveStory from "@/components/LoveStory";
-import Venue from "@/components/Venue";
+import Venue from "@/components/VenueAndRSVP";
 import WeddingGift from "@/components/WeddingGift";
 import Gallery from "@/components/Gallery";
 import LoveNote from "@/components/LoveNote";
 import BlessingMessage from "@/components/BlessingMessage";
 import MusicPlayer from "@/components/MusicPlayer";
-import RSVP from "@/components/RSVP";
 import { Phone } from "lucide-react";
 import ContactUs from "@/components/ContactUs";
 import GoldParticles from "@/components/GoldParticles";
@@ -26,6 +25,21 @@ const WEDDING_DATE = "2026-12-07T09:00:00+06:30";
 function WeddingContent() {
   const [isOpen, setIsOpen] = useState(false);
   const [showControls, setShowControls] = useState(false);
+
+  // /rsvp စာမျက်နှာမှ "ဖိတ်စာသို့ ပြန်သွားရန်" နှိပ်၍ /#venue ဖြင့် ပြန်ဝင်လာလျှင်
+  // ဖိတ်စာကို အလိုအလျောက် ဖွင့်ပေးပြီး Venue နေရာသို့ တန်းရောက်သွားစေမည်
+  useEffect(() => {
+    if (window.location.hash === "#venue") {
+      setIsOpen(true);
+      setShowControls(true);
+
+      setTimeout(() => {
+        document.getElementById("venue")?.scrollIntoView({
+          behavior: "auto",
+        });
+      }, 250);
+    }
+  }, []);
 
   const startBackgroundMusic = () => {
     const audio = (document.getElementById("bg-audio") ||
@@ -99,7 +113,6 @@ function WeddingContent() {
             <Venue />
             <WeddingGift />
             <Gallery />
-            <RSVP />
             <BlessingMessage />
             <ContactUs />
             <LoveNote />

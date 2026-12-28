@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Flower2, MessageCircle, Phone, Sparkles } from "lucide-react";
+import { MessageCircle, Phone, Sparkles } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 
 const contacts = [
@@ -31,10 +31,24 @@ export default function ContactUs() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-gradient-to-b from-[#EFE5F5] via-[#F5EEF8] to-[#FBF8FC] px-4 py-20 sm:px-8 sm:py-28"
+      className="relative overflow-hidden bg-[#0B0D17] px-4 py-20 sm:px-8 sm:py-28"
     >
-      {/* Subtle Orchid Background Glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#9B72AA]/10 blur-3xl" />
+      {/* Mobile Background Image (9:16) */}
+      <img
+        src="/venue-bg-mobile.jpg"
+        alt="Contact Background Mobile"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-80 md:hidden"
+      />
+
+      {/* Desktop Background Image (16:9) */}
+      <img
+        src="/venue-bg.jpg"
+        alt="Contact Background Desktop"
+        className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover opacity-80 md:block"
+      />
+
+      {/* Soft Dark Gradient Overlay so text & glass card stand out */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0D17]/80 via-[#0B0D17]/50 to-[#0B0D17]/85" />
 
       <div className="relative z-10 mx-auto max-w-4xl">
         {/* Section Heading */}
@@ -43,88 +57,85 @@ export default function ContactUs() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-10 text-center"
+          className="mb-10 text-center drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]"
         >
-          <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#6A4C7C]">
-            <Sparkles className="h-3.5 w-3.5 text-[#9B72AA]" />
+          <p className="font-serif inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E2C275]">
+            <Sparkles className="h-3.5 w-3.5" />
             <span>GET IN TOUCH</span>
+            <Sparkles className="h-3.5 w-3.5" />
           </p>
-          <h2 className="font-display mt-2.5 text-3xl font-light tracking-wide text-[#3A2B42] sm:text-5xl">
+          <h2 className="font-script mt-2 text-5xl font-normal text-[#F5DE9B] sm:text-6xl">
             {lang === "mm" ? "ဆက်သွယ်ရန်" : "Contact Us"}
           </h2>
-          <p className="mx-auto mt-2.5 max-w-lg text-xs leading-relaxed text-[#6E5A7A] sm:text-sm">
+          <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-[#FFFDF7]/90 sm:text-sm">
             {lang === "mm"
               ? "မင်္ဂလာပွဲနှင့် ပတ်သက်၍ မေးမြန်းစုံစမ်းလိုပါက မင်္ဂလာမောင်နှံထံ တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်"
               : "For any inquiries regarding the wedding celebration, please feel free to reach out directly to the couple"}
           </p>
         </motion.div>
 
-        {/* Orchid Petal Card */}
+        {/* Fantasy Translucent Glass Card */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto max-w-3xl overflow-hidden rounded-bl-xl rounded-br-[44px] rounded-tl-[44px] rounded-tr-xl border border-[#9B72AA]/35 bg-white/95 px-5 py-10 shadow-[0_22px_55px_rgba(106,76,124,0.14)] backdrop-blur-sm sm:px-10 sm:py-12"
+          className="relative mx-auto max-w-3xl overflow-hidden rounded-3xl border border-[#E2C275]/45 bg-[#0B0D17]/60 px-6 py-10 shadow-[0_22px_55px_rgba(0,0,0,0.65)] backdrop-blur-md sm:px-10 sm:py-12"
         >
-          {/* အတွင်းဘောင် နှစ်ထပ် (Orchid Card Style) */}
-          <div className="pointer-events-none absolute inset-3 rounded-bl-lg rounded-br-[36px] rounded-tl-[36px] rounded-tr-lg border border-[#9B72AA]/20" />
+          {/* Delicate Gold Inner Border */}
+          <div className="pointer-events-none absolute inset-3 rounded-2xl border border-[#E2C275]/25" />
 
-          {/* ထောင့် ၂ ထောင့် အလှဆင် သစ်ခွပန်းပွင့် */}
-          <Flower2
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-2 -top-2 h-16 w-16 rotate-12 text-[#9B72AA]/15"
-          />
-          <Flower2
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-3 -left-3 h-14 w-14 -rotate-12 text-[#6A4C7C]/10"
-          />
+          {/* Corner Gold Accents */}
+          <span className="pointer-events-none absolute left-4 top-4 h-4 w-4 border-l border-t border-[#F5DE9B]/65" />
+          <span className="pointer-events-none absolute right-4 top-4 h-4 w-4 border-r border-t border-[#F5DE9B]/65" />
+          <span className="pointer-events-none absolute bottom-4 left-4 h-4 w-4 border-b border-l border-[#F5DE9B]/65" />
+          <span className="pointer-events-none absolute bottom-4 right-4 h-4 w-4 border-b border-r border-[#F5DE9B]/65" />
 
           {/* Top Header */}
           <div className="relative z-10 mb-8 text-center sm:mb-10">
-            <p className="font-display text-lg font-light tracking-[0.22em] text-[#3A2B42] sm:text-2xl">
+            <p className="font-serif text-lg font-light tracking-[0.22em] text-[#F5DE9B] sm:text-2xl">
               SHIN THANT{" "}
-              <span className="text-sm italic text-[#9B72AA]">&amp;</span> AYE
+              <span className="text-sm italic text-[#E2C275]">&amp;</span> AYE
               MYAT
             </p>
             <div className="mx-auto mt-3 flex items-center justify-center gap-3">
-              <span className="h-[1px] w-10 bg-[#9B72AA]/45" />
-              <Flower2 className="h-3.5 w-3.5 text-[#9B72AA]" />
-              <span className="h-[1px] w-10 bg-[#9B72AA]/45" />
+              <span className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#E2C275]/75" />
+              <Sparkles className="h-3.5 w-3.5 text-[#E2C275]" />
+              <span className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#E2C275]/75" />
             </div>
-            <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#6A4C7C]">
+            <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#E2C275]/90">
               07 . 12 . 2026 • MANDALAY
             </p>
           </div>
 
           {/* 2-Column Contacts */}
-          <div className="relative z-10 grid grid-cols-1 gap-6 divide-y divide-[#9B72AA]/20 sm:grid-cols-2 sm:gap-8 sm:divide-x sm:divide-y-0">
+          <div className="relative z-10 grid grid-cols-1 gap-8 divide-y divide-[#E2C275]/25 sm:grid-cols-2 sm:gap-8 sm:divide-x sm:divide-y-0">
             {contacts.map((person) => (
               <div
                 key={person.role}
-                className="pt-6 text-center first:pt-0 sm:px-4 sm:pt-0"
+                className="pt-7 text-center first:pt-0 sm:px-4 sm:pt-0"
               >
-                <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#6A4C7C]">
+                <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.26em] text-[#E2C275]">
                   {person.role}
                 </p>
                 {lang === "mm" && (
-                  <span className="mt-1.5 inline-block rounded-full border border-[#9B72AA]/30 bg-[#F5EEF8] px-3 py-0.5 text-[10.5px] font-medium text-[#6A4C7C]">
+                  <span className="mt-1.5 inline-block rounded-full border border-[#E2C275]/35 bg-[#E2C275]/10 px-3 py-0.5 text-[10.5px] font-medium text-[#F5DE9B]">
                     {person.roleMm}
                   </span>
                 )}
 
-                <h3 className="font-display mt-3 text-xl font-semibold tracking-wide text-[#3A2B42] sm:text-2xl">
+                <h3 className="font-serif mt-3 text-xl font-semibold tracking-wide text-[#FFFDF7] sm:text-2xl">
                   {lang === "mm" ? person.nameMm : person.nameEn}
                 </h3>
 
-                <p className="mt-1.5 font-mono text-sm font-medium tracking-wider text-[#6E5A7A]">
+                <p className="mt-1.5 font-mono text-sm font-medium tracking-wider text-[#F5DE9B]">
                   {person.phoneDisplay}
                 </p>
 
-                <div className="mt-5 flex items-center justify-center gap-2.5">
+                <div className="mt-5 flex items-center justify-center gap-3">
                   <a
                     href={person.phoneHref}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#6A4C7C] bg-[#6A4C7C] px-4 py-2 text-xs font-medium text-[#FBF8FC] shadow-[0_8px_18px_rgba(106,76,124,0.22)] transition hover:border-[#3A2B42] hover:bg-[#3A2B42] active:scale-95"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#E2C275] via-[#F5DE9B] to-[#E2C275] px-4 py-2.5 text-xs font-bold text-[#0B0D17] shadow-[0_6px_18px_rgba(226,194,117,0.3)] transition hover:brightness-110 active:scale-95"
                   >
                     <Phone size={13} />
                     <span>{lang === "mm" ? "ဖုန်းခေါ်ရန်" : "Call"}</span>
@@ -132,9 +143,9 @@ export default function ContactUs() {
 
                   <a
                     href={person.viberHref}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#9B72AA]/55 bg-[#FBF8FC] px-4 py-2 text-xs font-medium text-[#3A2B42] transition hover:border-[#6A4C7C] hover:bg-[#F5EEF8] active:scale-95"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#E2C275]/65 bg-[#0B0D17]/60 px-4 py-2.5 text-xs font-medium text-[#F5DE9B] transition hover:border-[#F5DE9B] hover:bg-[#E2C275]/15 active:scale-95"
                   >
-                    <MessageCircle size={13} className="text-[#6A4C7C]" />
+                    <MessageCircle size={13} className="text-[#E2C275]" />
                     <span>Viber</span>
                   </a>
                 </div>

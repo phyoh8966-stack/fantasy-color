@@ -1,53 +1,73 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Flower2, Sparkles } from "lucide-react";
+import { BookOpen, Heart, Sparkles } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 
-const milestones = [
+type Chapter = {
+  id: number;
+  roman: string;
+  dateMm: string;
+  dateEn: string;
+  titleMm: string;
+  titleEn: string;
+  descMm: string;
+  descEn: string;
+  image: string;
+};
+
+const chapters: Chapter[] = [
   {
-    dateMm: "၂၀၂၁ ခုနှစ် • ပထမဆုံး ဆုံတွေ့ခြင်း",
-    dateEn: "2021 • FIRST MEETING",
-    titleMm: "အမှတ်မထင် စတင်ခဲ့သော တွေ့ဆုံမှု",
-    titleEn: "Where Our Story Began",
+    id: 1,
+    roman: "I",
+    dateMm: "မတ်လ • ၂၀၂၂",
+    dateEn: "March 2022",
+    titleMm: "ပထမဆုံး ဆုံတွေ့ခြင်း",
+    titleEn: "The First Meeting",
     descMm:
-      "မိတ်ဆွေများ၏ ဆုံစည်းပွဲလေးတစ်ခုမှာ အမှတ်မထင် စတင်တွေ့ဆုံခဲ့ကြပြီး ရိုးရှင်းနွေးထွေးတဲ့ စကားဝိုင်းလေးတွေကနေ နှစ်ဦးသား ရင်းနှီးခင်မင်မှု စတင်ခဲ့ပါသည်။",
+      "မိတ်ဆွေတစ်ဦး၏ ပွဲလေးတစ်ခုတွင် အမှတ်မထင် စတင်တွေ့ဆုံခဲ့ကြပြီး စကားလုံးများစွာဖြင့် ရင်းနှီးခဲ့ကြပါသည်။",
     descEn:
-      "We met unexpectedly at a gathering of mutual friends, where simple, warm conversations sparked the beginning of a lifelong connection.",
-    image: "/gallery-1.jpg",
+      "Our paths crossed unexpectedly at a friend's gathering, where a simple conversation sparked the beginning of something unforgettable.",
+    image: "/story-1.jpg",
   },
   {
-    dateMm: "၂၀၂၂ ခုနှစ် • ချစ်သူဘဝ အစ",
-    dateEn: "2022 • FELL IN LOVE",
-    titleMm: "နှလုံးသားချင်း နီးစပ်ခဲ့သည့် နေ့ရက်",
-    titleEn: "Two Hearts Became One",
+    id: 2,
+    roman: "II",
+    dateMm: "အောက်တိုဘာ • ၂၀၂၂",
+    dateEn: "October 2022",
+    titleMm: "ချစ်သူဘဝ စတင်ခြင်း",
+    titleEn: "Falling in Love",
     descMm:
-      "တစ်ဦးအပေါ်တစ်ဦး နားလည်မှု၊ ဂရုစိုက်မှုတွေနဲ့အတူ ဘဝခရီးလမ်းကို လက်တွဲလျှောက်လှမ်းဖို့ ဆုံးဖြတ်ခဲ့ကြတဲ့ အမှတ်တရ နေ့ရက်လေး ဖြစ်ပါသည်။",
+      "မိုးဖွဲလေးများကျနေသည့် ညနေခင်းတစ်ခုတွင် အတူထိုင်ရင်း ဘဝခရီးကို အတူလျှောက်လှမ်းရန် ဆုံးဖြတ်ခဲ့ကြပါသည်။",
     descEn:
-      "Through mutual understanding and genuine care, we decided to walk side by side through every chapter of life.",
-    image: "/gallery-2.jpg",
+      "On a quiet rainy evening, we decided to walk hand in hand and turn our friendship into a timeless love story.",
+    image: "/story-2.jpg",
   },
   {
-    dateMm: "၂၀၂၅ ခုနှစ် • စေ့စပ်မင်္ဂလာ",
-    dateEn: "2025 • THE ENGAGEMENT",
-    titleMm: "ထာဝရအတွက် ကတိသစ္စာ",
-    titleEn: "A Promise for Forever",
+    id: 3,
+    roman: "III",
+    dateMm: "ဖေဖော်ဝါရီ • ၂၀၂၆",
+    dateEn: "February 2026",
+    titleMm: "လက်ထပ်ခွင့်တောင်းခြင်း",
+    titleEn: "The Proposal",
     descMm:
-      "နှစ်ဖက်မိဘဆွေမျိုးများ၏ ရှေ့မှောက်မှာ တစ်သက်တာ လက်တွဲဖော်အဖြစ် ရှေ့ဆက်ကြဖို့ ခိုင်မာသော ကတိသစ္စာ ပြုခဲ့ကြပါသည်။",
+      "ကြယ်ရောင်တွေ လက်နေသည့် ညတစ်ညတွင် တစ်သက်တာ လက်တွဲဖော်အဖြစ် အတူရှိသွားရန် ကတိသစ္စာပြုခဲ့ကြပါသည်။",
     descEn:
-      "In the presence of our beloved parents and families, we exchanged heartfelt promises to stand by each other forever.",
-    image: "/gallery-3.jpg",
+      "Under a starry sky, with a simple ring and a heartfelt promise, we said yes to forever.",
+    image: "/story-3.jpg",
   },
   {
-    dateMm: "ဒီဇင်ဘာ ၇၊ ၂၀၂၆ • မင်္ဂလာအခမ်းအနား",
-    dateEn: "DEC 7, 2026 • THE WEDDING DAY",
-    titleMm: "ဘဝသစ်တစ်ခု၏ အစ",
-    titleEn: "Beginning of Our Forever",
+    id: 4,
+    roman: "IV",
+    dateMm: "ဖေဖော်ဝါရီ • ၂၀၂၇",
+    dateEn: "February 2027",
+    titleMm: "ထာဝရ ခရီးစဉ်သစ်",
+    titleEn: "Happily Ever After",
     descMm:
-      "ချစ်ခင်ရပါသော မိဘဆွေမျိုး မိတ်သင်္ဂဟများ၏ ကောင်းချီးမင်္ဂလာများနှင့်အတူ ကြည်နူးပျော်ရွှင်ဖွယ် မိသားစုဘဝသစ်လေးကို စတင်တည်ဆောက်တော့မှာ ဖြစ်ပါသည်။",
+      "ချစ်ခင်ရသော မိဘဆွေမျိုး မိတ်ဆွေများရှေ့မှောက်တွင် ဘဝသစ်တစ်ခုကို အတူစတင်တော့မည် ဖြစ်ပါသည်။",
     descEn:
-      "Surrounded by the blessings of family and friends, we joyfully begin our new chapter together as husband and wife.",
-    image: "/gallery-4.jpg",
+      "Surrounded by the love of our family and friends, we begin our newest and greatest chapter together.",
+    image: "/story-4.jpg",
   },
 ];
 
@@ -57,126 +77,119 @@ export default function LoveStory() {
   return (
     <section
       id="love-story"
-      className="relative w-full overflow-hidden bg-gradient-to-b from-[#FBF8FC] via-[#F5EEF8] to-[#EFE5F5] px-2.5 py-16 sm:px-6 sm:py-24"
+      className="relative w-full overflow-hidden bg-[#0B0D17] px-4 py-20 sm:px-6 md:py-28"
     >
-      {/* Subtle Orchid Glow */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#9B72AA]/10 blur-3xl" />
+      {/* Mobile Background (9:16) */}
+      <img
+        src="/love-story-bg-mobile.jpg"
+        alt="Enchanted Forest Mobile Background"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-85 md:hidden"
+      />
 
-      <div className="relative mx-auto max-w-5xl">
-        {/* Section Heading */}
+      {/* Desktop Background (16:9) */}
+      <img
+        src="/love-story-bg.jpg"
+        alt="Enchanted Forest Desktop Background"
+        className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover opacity-85 md:block"
+      />
+
+      {/* Soft Gradient Overlay so text is readable directly on the forest background */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0D17]/75 via-[#0B0D17]/50 to-[#0B0D17]/80" />
+
+      <div className="relative z-10 mx-auto max-w-md">
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7 }}
-          className="mb-12 text-center sm:mb-20"
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-16 text-center"
         >
-          <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#6A4C7C]">
-            <Sparkles className="h-3 w-3 text-[#9B72AA]" />
+          <p className="font-serif flex items-center justify-center gap-2 text-xs font-medium uppercase tracking-[0.28em] text-[#E2C275] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+            <BookOpen className="h-3.5 w-3.5" />
             <span>
-              {lang === "mm" ? "ကျွန်တော်တို့၏ အချစ်ခရီး" : "OUR JOURNEY OF LOVE"}
+              {lang === "mm" ? "ကျွန်ုပ်တို့၏ ပုံပြင်စာအုပ်" : "Our Storybook"}
             </span>
+            <BookOpen className="h-3.5 w-3.5" />
           </p>
-          <h2 className="font-display mt-2 text-3xl font-light tracking-wide text-[#3A2B42] sm:text-5xl">
+          <h2 className="font-script mt-2 text-5xl font-normal text-[#F5DE9B] drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)] sm:text-6xl">
             Our Love Story
           </h2>
-          <div className="mx-auto mt-3 flex items-center justify-center gap-3">
-            <span className="h-[1px] w-10 bg-[#9B72AA]/50" />
-            <Flower2 className="h-4 w-4 text-[#9B72AA]" />
-            <span className="h-[1px] w-10 bg-[#9B72AA]/50" />
+          <div className="mx-auto mt-4 flex items-center justify-center gap-3">
+            <span className="h-[1px] w-14 bg-gradient-to-r from-transparent to-[#E2C275]/80" />
+            <Sparkles className="h-3.5 w-3.5 text-[#E2C275]" />
+            <span className="h-[1px] w-14 bg-gradient-to-l from-transparent to-[#E2C275]/80" />
           </div>
         </motion.div>
 
-        {/* Blooming Vine Timeline (ဖုန်းမှာပါ အလယ်တည့်တည့် လမ်းကြောင်း + ဘယ်/ညာ ယှဉ်) */}
-        <div className="relative">
-          {/* Vertical Vine Line */}
-          <div className="absolute bottom-2 left-1/2 top-2 w-[1.5px] -translate-x-1/2 bg-gradient-to-b from-transparent via-[#9B72AA]/60 to-transparent" />
+        {/* Same Centered Vertical Layout on BOTH Mobile & Desktop */}
+        <div className="space-y-16">
+          {chapters.map((chapter, index) => {
+            const isLast = index === chapters.length - 1;
 
-          <div className="space-y-8 sm:space-y-14 md:space-y-16">
-            {milestones.map((item, idx) => {
-              const isEven = idx % 2 === 0;
-
-              return (
-                <div
-                  key={item.titleEn}
-                  className="relative grid grid-cols-2 items-center gap-4 sm:gap-8 md:gap-12"
-                >
-                  {/* Orchid Node on the Vine (ဖုန်းမှာရော လက်တော့မှာပါ အလယ်တည့်တည့်) */}
-                  <motion.div
-                    initial={{ scale: 0, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.45, delay: 0.1 }}
-                    className="absolute left-1/2 top-1/2 z-10 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#9B72AA]/55 bg-[#FBF8FC] shadow-[0_0_0_4px_rgba(245,238,248,0.95)] sm:h-9 sm:w-9 sm:shadow-[0_0_0_6px_rgba(245,238,248,0.95)]"
-                  >
-                    <Flower2 className="h-3 w-3 text-[#6A4C7C] sm:h-4 sm:w-4" />
-                  </motion.div>
-
-                  {/* Image Side */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                    className={
-                      isEven
-                        ? "order-1 pr-2.5 sm:pr-6 md:pr-8"
-                        : "order-2 pl-2.5 sm:pl-6 md:pl-8"
-                    }
-                  >
-                    <div className="overflow-hidden rounded-bl-lg rounded-br-[22px] rounded-tl-[22px] rounded-tr-lg border border-[#9B72AA]/30 bg-white p-1 shadow-[0_10px_24px_rgba(106,76,124,0.12)] sm:rounded-bl-xl sm:rounded-br-[36px] sm:rounded-tl-[36px] sm:rounded-tr-xl sm:p-2 sm:shadow-[0_14px_34px_rgba(106,76,124,0.12)]">
-                      <div className="aspect-[4/3] w-full overflow-hidden rounded-bl-md rounded-br-[18px] rounded-tl-[18px] rounded-tr-md bg-[#F5EEF8] sm:rounded-bl-lg sm:rounded-br-[28px] sm:rounded-tl-[28px] sm:rounded-tr-lg">
-                        <img
-                          src={item.image}
-                          alt={lang === "mm" ? item.titleMm : item.titleEn}
-                          className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                        />
-                      </div>
+            return (
+              <motion.article
+                key={chapter.id}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.85,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="flex flex-col items-center text-center"
+              >
+                {/* Arch-Framed Image */}
+                <div className="w-full max-w-[290px] sm:max-w-[320px]">
+                  <div className="relative rounded-t-full border border-[#E2C275]/75 p-2 shadow-[0_14px_40px_rgba(0,0,0,0.6)]">
+                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-full bg-[#0B0D17]/40">
+                      <img
+                        src={chapter.image}
+                        alt={chapter.titleEn}
+                        className="h-full w-full object-cover transition duration-700 hover:scale-105"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).style.opacity =
+                            "0";
+                        }}
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0D17]/50 via-transparent to-transparent" />
                     </div>
-                  </motion.div>
 
-                  {/* Text Side (ပန်းပွင့်ပွင့်ဖတ်ပုံစံ ဘောက်စ်) */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{
-                      duration: 0.7,
-                      delay: 0.08,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                    className={
-                      isEven
-                        ? "order-2 pl-2.5 text-left sm:pl-6 md:pl-8"
-                        : "order-1 pr-2.5 text-right sm:pr-6 md:pr-8"
-                    }
-                  >
-                    <div className="relative overflow-hidden rounded-bl-md rounded-br-[24px] rounded-tl-[24px] rounded-tr-md border border-[#9B72AA]/35 bg-white/90 p-3 shadow-[0_10px_24px_rgba(106,76,124,0.1)] backdrop-blur-sm sm:rounded-bl-lg sm:rounded-br-[44px] sm:rounded-tl-[44px] sm:rounded-tr-lg sm:p-7 sm:shadow-[0_12px_32px_rgba(106,76,124,0.1)]">
-                      {/* အပေါ်ညာထောင့် ပန်းပွင့်အလှ */}
-                      <Flower2 className="pointer-events-none absolute -right-2 -top-2 h-8 w-8 rotate-12 text-[#9B72AA]/15 sm:h-14 sm:w-14" />
-                      {/* အောက်ဘယ်ထောင့် ပန်းပွင့်အလှ */}
-                      <Flower2 className="pointer-events-none absolute -bottom-2 -left-2 h-7 w-7 -rotate-12 text-[#6A4C7C]/10 sm:-bottom-3 sm:-left-3 sm:h-12 sm:w-12" />
-
-                      <div className="relative z-10">
-                        <span className="inline-flex items-center gap-1 rounded-full border border-[#9B72AA]/25 bg-[#F5EEF8] px-2 py-0.5 text-[7.5px] font-semibold uppercase tracking-[0.1em] text-[#6A4C7C] sm:gap-1.5 sm:px-3.5 sm:py-1 sm:text-[10px] sm:tracking-[0.15em]">
-                          <Flower2 className="h-2.5 w-2.5 shrink-0 text-[#9B72AA] sm:h-3 sm:w-3" />
-                          <span>{lang === "mm" ? item.dateMm : item.dateEn}</span>
-                        </span>
-
-                        <h3 className="font-display mt-2 text-[12px] font-bold leading-snug tracking-wide text-[#3A2B42] sm:mt-3 sm:text-[23px]">
-                          {lang === "mm" ? item.titleMm : item.titleEn}
-                        </h3>
-
-                        <p className="mt-1 text-[9.5px] leading-[1.6] text-[#6E5A7A] sm:mt-2 sm:text-[13.5px] sm:leading-[1.85]">
-                          {lang === "mm" ? item.descMm : item.descEn}
-                        </p>
-                      </div>
+                    {/* Floating Chapter Label */}
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#E2C275]/75 bg-[#0B0D17]/90 px-4 py-1 shadow-lg">
+                      <span className="font-serif text-[10px] font-medium uppercase tracking-[0.22em] text-[#F5DE9B]">
+                        Chapter {chapter.roman}
+                      </span>
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
+
+                {/* Text Directly on Background */}
+                <div className="mt-6 flex flex-col items-center px-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                  <div className="flex items-center gap-2 text-[#E2C275]">
+                    {isLast ? (
+                      <Heart className="h-3.5 w-3.5 fill-[#F5DE9B] text-[#F5DE9B]" />
+                    ) : (
+                      <Sparkles className="h-3.5 w-3.5 text-[#E2C275]" />
+                    )}
+                    <span className="font-serif text-xs font-semibold uppercase tracking-[0.22em]">
+                      {lang === "mm" ? chapter.dateMm : chapter.dateEn}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-2 text-2xl font-bold leading-snug tracking-wide text-[#F5DE9B]">
+                    {lang === "mm" ? chapter.titleMm : chapter.titleEn}
+                  </h3>
+
+                  <div className="my-3.5 h-[1px] w-16 bg-gradient-to-r from-transparent via-[#E2C275]/85 to-transparent" />
+
+                  <p className="max-w-sm text-sm leading-relaxed text-[#FFFDF7]/95 sm:leading-7">
+                    {lang === "mm" ? chapter.descMm : chapter.descEn}
+                  </p>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>
